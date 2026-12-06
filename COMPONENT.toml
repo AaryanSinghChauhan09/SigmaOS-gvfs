@@ -1,0 +1,26 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-gvfs"
+kind = "system_tool"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-gvfs"
+license = "GPL-3.0-or-later"
+description = "GVFS mount manager — smb/sftp/nfs/mtp/afc locations."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["filesystem"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; live gvfsd-fuse mount seen"
+next_milestone = ""

@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# sigmaos-gvfs — GVFS virtual filesystem mount manager for SigmaOS.
+# Mount smb://, sftp://, nfs://, mtp://, afc:// locations via gvfs-mount(1).
+# Complements sigmaos-fs and sigmaos-sshfs with GVFS backends.
+# Inspired by gvfs-mount(1), GNOME Files locations, and Gigolo.
+#
+# Commands:
+#   sigmaos-gvfs list              Active GVFS mounts
+#   sigmaos-gvfs mount LOCATION    Mount smb://host/share, sftp://..., etc.
+#   sigmaos-gvfs umount LOCATION   Unmount a GVFS location
+#   sigmaos-gvfs monitor           Watch GVFS daemon state
+#   -h, --help                     Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 gvfs missing.
+
+set -u
+PROG="sigmaos-gvfs"
+GVFS_MOUNT="${SIGMAOS_GVFS_MOUNT:-gvfs-mount}"
+GVFS_INFO="${SIGMAOS_GVFS_INFO:-gvfs-info}"
+GVFS_MONITOR="${SIGMAOS_GVFS_MONITOR:-gvfs-monitor-mountable}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  list                  Active GVFS mounts
+  mount LOCATION        Mount smb://, sftp://, nfs://, mtp://, afc://
+  umount LOCATION       Unmount a location
+  monitor               Daemon state (one-shot)
+  -h, --help            Show this help
+
+Examples:
+  $PROG mount smb://server/share
+  $PROG mount sftp://user@host/path
+  $PROG mount mtp://[usb:001,002]
+EOF
+}
+
+have_gvfs() {
+    command -v "$GVFS_MOUNT" >/dev/null 2>&1 || {
+        echo "$PROG: gvfs-mount not installed (sudo pacman -S gvfs)" >&2; return 2; }
+}
+
+cmd_list() {
+    have_gvfs || return 2
+    if command -v "$GVFS_INFO" >/dev/null 2>&1; then
+        "$GVFS_INFO" --list 2>/dev/null | head -30 || true
+    fi
+    mount | grep -i gvfs | head -10
+}
+
+cmd_mount() {
+    have_gvfs || return 2
+    local loc="${1:-}"
+    [[ -n "$loc" ]] || { echo "Usage: $PROG mount LOCATION" >&2; return 1; }
+    case "$loc" in
+        smb://*|sftp://*|nfs://*|mtp://*|afc://*|dav://*|http://*) ;;
+        *) echo "$PROG: unsupported scheme (use smb/sftp/nfs/mtp/afc/dav/http)" >&2; return 1 ;;
+    esac
+    "$GVFS_MOUNT" "$loc" && echo "mounted: $loc"
+}
+
+cmd_umount() {
+    have_gvfs || return 2
+    local loc="${1:-}"
+    [[ -n "$loc" ]] || { echo "Usage: $PROG umount LOCATION" >&2; return 1; }
+    "$GVFS_MOUNT" -u "$loc" && echo "unmounted: $loc"
+}
+
+cmd_monitor() {
+    have_gvfs || return 2
+    pgrep -f gvfsd >/dev/null && echo "gvfsd: running" || echo "gvfsd: not running"
+    pgrep -af gvfsd | head -5
+}
+
+case "${1:-list}" in
+    list)     cmd_list ;;
+    mount)    shift; cmd_mount "$@" ;;
+    umount)   shift; cmd_umount "$@" ;;
+    monitor)  cmd_monitor ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")       cmd_list ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
