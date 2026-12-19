@@ -1,6 +1,6 @@
 ---
 name: sigmaos-gvfs-maintenance
-description: Maintain SigmaOS-gvfs (sigmaos): GVFS mount manager — smb/sftp/nfs/mtp/afc locations.
+description: "Maintain SigmaOS-gvfs (sigmaos): GVFS mount manager — smb/sftp/nfs/mtp/afc locations."
 ---
 
 # SigmaOS-gvfs Maintenance & Parity Skill
