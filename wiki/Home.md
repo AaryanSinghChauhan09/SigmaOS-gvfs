@@ -4,7 +4,7 @@ GVFS mount manager — smb/sftp/nfs/mtp/afc locations.
 
 ## Overview
 
-`SigmaOS-gvfs` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-gvfs` — GVFS mount manager — smb/sftp/nfs/mtp/afc locations. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
