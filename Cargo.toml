@@ -3,7 +3,7 @@ name = "sigmaos-gvfs"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "GVFS mount manager â smb/sftp/nfs/mtp/afc locations."
+description = "GVFS mount manager — smb/sftp/nfs/mtp/afc locations."
 [[bin]]
 name = "sigmaos-gvfs"
 path = "src/main.rs"
