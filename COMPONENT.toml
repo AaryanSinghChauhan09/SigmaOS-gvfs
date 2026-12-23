@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-gvfs"
+name = "SigmaOS-gvfs"
 kind = "system_tool"
 version = "0.1.0"
 format = "bash"
