@@ -2,8 +2,8 @@
 
 - **Description:** GVFS mount manager — smb/sftp/nfs/mtp/afc locations.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-gvfs`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-gvfs`
 - **Tests:** `tests/` present
 - **Provides:** `filesystem`
 
@@ -31,10 +31,6 @@ bash -n clean; live gvfsd-fuse mount seen
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-gvfs --help
 ```
 
@@ -46,7 +42,8 @@ bash -n clean; live gvfsd-fuse mount seen
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-gvfs
+./sigmaos-gvfs
 ```
 
 ## Agent notes
