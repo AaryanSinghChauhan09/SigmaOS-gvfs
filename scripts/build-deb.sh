@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: GVFS mount manager — smb/sftp/nfs/mtp/afc locations.
- GVFS mount manager — smb/sftp/nfs/mtp/afc locations.
+ SigmaOS component: GVFS mount manager — smb/sftp/nfs/mtp/afc locations.
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
