@@ -1,6 +1,7 @@
 ## SigmaOS-gvfs
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-gvfs — Development Plan
 - [gvfs_Wiki](gvfs_Wiki.md) — SigmaOS-gvfs Component Wiki
 
 ## Fleet
